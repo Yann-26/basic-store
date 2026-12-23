@@ -17,6 +17,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useWishlist } from '../../context/WishlistContext'
 import { useSettings } from '../../context/SettingsContext'
 import Logo from '../ui/Logo'
+import { config } from '../../core/config'
 import CartIcon from './CartIcon'
 import SearchOverlay from './SearchOverlay'
 import AnnouncementBar from './AnnouncementBar'
@@ -105,7 +106,7 @@ export default function Navbar() {
                   {initials || <HiOutlineUser />}
                 </button>
               ) : (
-                <Link to="/login" className={clsx(iconButton, 'block')} aria-label="Se connecter">
+                <Link to={config.demo ? '/gestion' : '/login'} className={clsx(iconButton, 'block')} aria-label={config.demo ? 'Espace gestion' : 'Se connecter'}>
                   <HiOutlineUser className="h-5 w-5" />
                 </Link>
               )}
@@ -219,6 +220,10 @@ export default function Navbar() {
                     Déconnexion
                   </button>
                 </>
+              ) : config.demo ? (
+                <Link to="/gestion" className="block bg-white py-3 text-center text-xs font-semibold uppercase tracking-[0.15em] text-primary-black">
+                  Espace gestion de la boutique
+                </Link>
               ) : (
                 <>
                   <Link to="/login" className="block bg-white py-3 text-center text-xs font-semibold uppercase tracking-[0.15em] text-primary-black">

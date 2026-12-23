@@ -1,5 +1,6 @@
 import { RECAPTCHA_HEADER } from '@trs/shared'
 import { config } from './config'
+import { demoRequest } from '../demo/api'
 import { getRecaptchaToken } from './recaptcha'
 
 export class ApiError extends Error {
@@ -36,6 +37,14 @@ export interface RequestOptions {
 
 export async function request<T = unknown>(endpoint: string, options: RequestOptions = {}): Promise<T> {
   const { method = 'GET', body, captcha, signal } = options
+  if (config.demo) {
+    try {
+      return (await demoRequest(endpoint, method, body)) as T
+    } catch (error) {
+      const e = error as { message?: string; status?: number; code?: string }
+      throw new ApiError(e.message || 'Erreur', e.status ?? 500, e.code)
+    }
+  }
   const headers: Record<string, string> = { Accept: 'application/json', ...options.headers }
   const signedIn = isSignedIn()
   if (captcha) {

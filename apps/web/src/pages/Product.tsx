@@ -183,7 +183,7 @@ export default function Product() {
     }
   }
 
-  const waText = `Bonjour ${settings.store_name}, je souhaite commander « ${product.name} »${!oneSize && size ? ` en ${sizeLabel.toLowerCase()} ${size}` : ''}${color ? `, couleur ${color}` : ''}. ${window.location.href}`
+  const waText = `Bonjour ${settings.store_name}, je souhaite commander « ${product.name} »${!oneSize && size ? ` en ${sizeLabel.toLowerCase()} ${size}` : ''}${color ? `, couleur ${color}` : ''} à ${formatCurrency(product.price)}. Est-ce disponible ? ${window.location.href}`
 
   return (
     <>
