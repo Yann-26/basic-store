@@ -203,7 +203,7 @@ function notFound(message = 'Introuvable'): never {
 export async function demoRequest(endpoint: string, method: string, body: unknown): Promise<unknown> {
   // A short pause so loading states behave as with a real server.
   await new Promise((r) => setTimeout(r, 120))
-  const [path, qs = ''] = endpoint.split('?')
+  const [path = '', qs = ''] = endpoint.split('?')
   const q = new URLSearchParams(qs)
   let m: RegExpMatchArray | null
 
