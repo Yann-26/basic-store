@@ -14,7 +14,8 @@ import { demoRevision, demoState, moveStock, resetDemo, setOrderStatus, sizeStoc
  * size. Runs on the demo data, with no sign-in.
  */
 
-const LOW = 2
+/** A size is flagged when 1 piece or none is left. */
+const LOW = 1
 const INK = 'text-[#111]'
 const MUTED = 'text-[#6B665E]'
 const CARD = 'rounded-2xl border border-[#E4DED3] bg-white'
@@ -232,7 +233,7 @@ export default function Gestion() {
             <div className="grid grid-cols-2 gap-3">
               <Stat label="Ventes du jour" value={formatCurrency(sales)} hint={`${today.length} commande${today.length > 1 ? 's' : ''}`} />
               <Stat label="À traiter" value={String(open.length)} hint="à confirmer ou livrer" />
-              <Stat label="Tailles presque épuisées" value={String(lowSizes.length)} hint={`${LOW} pièces ou moins`} tone={lowSizes.length ? 'warn' : undefined} />
+              <Stat label="Tailles presque épuisées" value={String(lowSizes.length)} hint="1 pièce ou moins" tone={lowSizes.length ? 'warn' : undefined} />
               <Stat label="Pièces en stock" value={String(products.reduce((s, p) => s + p.stock, 0))} hint={`${products.length} articles`} />
             </div>
 
