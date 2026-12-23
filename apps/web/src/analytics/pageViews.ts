@@ -64,7 +64,7 @@ function currentVisit(now: number): { visit: Visit; landing: boolean } {
 
 export function trackPageView(path: string) {
   try {
-    if (isExcludedDevice()) return
+    if (config.demo || isExcludedDevice()) return
     // Browsers asking not to be tracked (Global Privacy Control) are respected.
     if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return
     const now = Date.now()

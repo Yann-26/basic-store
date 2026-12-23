@@ -60,7 +60,8 @@ export default function CollectionPage() {
   const size = params.get('size') ?? ''
   const price = params.get('price') ?? ''
   const sort = params.get('sort') ?? 'shuffle'
-  const cat = getCategory(category || undefined)
+  // getCategory() maps an empty value to "shoes": only look it up when a category is chosen.
+  const cat = category ? getCategory(category) : undefined
   const sizeOptions = category ? SIZE_SYSTEMS[cat?.sizeSystem ?? 'custom'].sizes.filter((s) => s !== 'TU') : []
 
   const query = useMemo<ProductListQuery>(() => {

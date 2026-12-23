@@ -8,6 +8,22 @@ manages its stock, orders and payments from the back-office.
 > Started from the THE RISING STAR codebase (pre-order fashion house). Its pre-order
 > features (deposits, drops, exclusives, numbered series, 3D viewer) were removed.
 
+## Demo mode (to show the shop to the owner)
+
+While no API or database is connected, the storefront runs on **built-in demo data**
+(`apps/web/src/demo/`): 17 pieces with stock per size, sample orders, and a checkout
+that works (cash on delivery). An order placed on the site appears in
+**`/gestion`**, the owner's back-office demo (today's sales, orders to handle, stock
+per size with `−` sale in shop / `+` restock), with no sign-in. Everything is kept in
+the browser; "Remettre la démo à zéro" at the bottom of `/gestion` starts over.
+
+- **Real photos**: replace the pictures in `apps/web/public/demo/products/` (same file
+  names, 4:5 portrait), and names, prices and stock in `apps/web/src/demo/catalog.ts`.
+- **Logo**: put the shop's logo in `apps/web/public/demo/logo.png` and set
+  `store_logo: '/demo/logo.png'` in `DEMO_SETTINGS` (`apps/web/src/demo/api.ts`).
+- **Hero photo**: `hero_background_desktop` / `hero_background_mobile` in the same object.
+- **Turn it off** once the API and Supabase are connected: set `VITE_DEMO_MODE=off`.
+
 ## How orders work
 
 | Step | What happens |

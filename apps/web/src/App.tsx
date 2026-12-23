@@ -5,6 +5,7 @@ import CartDrawer from './components/cart/CartDrawer'
 import PageLoader from './components/ui/PageLoader'
 import RequireAuth from './components/auth/RequireAuth'
 import { lazyPage } from './core/lazy'
+import { config } from './core/config'
 import Home from './pages/Home'
 import Collection from './pages/Collection'
 import Product from './pages/Product'
@@ -31,6 +32,7 @@ const PayBalance = lazyPage(() => import('./pages/PayBalance'))
 const PaymentCallback = lazyPage(() => import('./pages/PaymentCallback'))
 const Ticket = lazyPage(() => import('./pages/Ticket'))
 const NotFound = lazyPage(() => import('./pages/NotFound'))
+const DemoGestion = lazyPage(() => import('./demo/Gestion'))
 
 // Admin area — its own chunk (charts etc. never reach shoppers)
 const ProtectedAdminRoute = lazyPage(() => import('./components/admin/ProtectedAdminRoute'))
@@ -61,6 +63,7 @@ export default function App() {
       <PageLoader>
         <Routes>
           <Route path="/admin/login" element={<AdminLogin />} />
+          {config.demo && <Route path="/gestion" element={<DemoGestion />} />}
 
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
@@ -73,9 +76,13 @@ export default function App() {
             <Route
               path="commande"
               element={
-                <RequireAuth reason="Connectez-vous pour finaliser votre commande.">
+                config.demo ? (
                   <Checkout />
-                </RequireAuth>
+                ) : (
+                  <RequireAuth reason="Connectez-vous pour finaliser votre commande.">
+                    <Checkout />
+                  </RequireAuth>
+                )
               }
             />
             <Route path="commande/confirmation/:preorderNumber" element={<OrderConfirmation />} />
