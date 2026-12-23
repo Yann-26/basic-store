@@ -214,7 +214,7 @@ export async function demoRequest(endpoint: string, method: string, body: unknow
       const p = findProduct(decodeURIComponent(m[1]!))
       return p ? activeProducts().filter((x) => x.id !== p.id && x.category === p.category).slice(0, 4) : []
     }
-    if ((m = path.match(/^\/catalog\/products\/([^/]+)\/reviews$/))) return { summary: { count: 0, average: 0, distribution: [0, 0, 0, 0, 0] }, reviews: [] }
+    if (/^\/catalog\/products\/[^/]+\/reviews$/.test(path)) return { summary: { count: 0, average: 0, distribution: [0, 0, 0, 0, 0] }, reviews: [] }
     if ((m = path.match(/^\/catalog\/products\/([^/]+)$/))) return findProduct(decodeURIComponent(m[1]!)) ?? notFound('Pièce introuvable')
     if (path === '/catalog/showcase' || path === '/catalog/collections' || path === '/instagram/feed') return []
     if ((m = path.match(/^\/tracking\/([^/]+)$/))) return tracking(decodeURIComponent(m[1]!)) ?? notFound('Commande introuvable')
