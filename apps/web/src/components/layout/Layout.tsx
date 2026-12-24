@@ -6,6 +6,7 @@ import Footer from './Footer'
 import WhatsAppFloat from './WhatsAppFloat'
 import VerifyEmailBanner from '../auth/VerifyEmailBanner'
 import WelcomeBack from './WelcomeBack'
+import { config } from '../../core/config'
 import WelcomeCard from './WelcomeCard'
 import { trackPageView } from '../../analytics/pageViews'
 import { useSettings } from '../../context/SettingsContext'
@@ -55,7 +56,8 @@ export default function Layout() {
       </main>
       <Footer />
       <WhatsAppFloat />
-      <WelcomeBack />
+      {/* Its "Se connecter" button leads nowhere in demo mode. */}
+      {!config.demo && <WelcomeBack />}
       <WelcomeCard />
     </div>
   )

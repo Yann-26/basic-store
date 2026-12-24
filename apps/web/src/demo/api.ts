@@ -47,7 +47,7 @@ export const DEMO_SETTINGS: Record<string, unknown> = {
   hero_title: 'La qualité.\nÀ bon prix.',
   hero_subtitle: 'Vêtements, chaussures et accessoires sélectionnés pour vous. Commandez en ligne ou sur WhatsApp, on livre partout en Côte d’Ivoire.',
   hero_background_desktop: '/demo/hero-desktop.webp',
-  hero_background_mobile: '/demo/products/hoodie-basic-gris.webp',
+  hero_background_mobile: '/demo/hero-mobile.webp',
   announcement_text: 'Livraison à Abidjan 1 500 F · Paiement à la livraison',
   storefront_theme: 'light',
   welcome_card: { enabled: false },

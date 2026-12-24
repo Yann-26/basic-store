@@ -71,7 +71,7 @@ export function buildCatalog(now = Date.now()): Product[] {
       is_featured: !!p.featured,
       is_active: true,
       size_stock: { ...p.stock },
-      low_stock_threshold: 2,
+      low_stock_threshold: 1,
       product_media: [
         {
           id: `demo-media-${i + 1}`,

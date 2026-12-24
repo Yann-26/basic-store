@@ -37,6 +37,7 @@ import { useSettings } from '../context/SettingsContext'
 import { mainImage, useWishlist } from '../context/WishlistContext'
 import { useRecentlyViewed } from '../hooks/useRecentlyViewed'
 import { whatsappLink } from '../utils/constants'
+import { config } from '../core/config'
 import ProductCard, { productBadge } from '../components/products/ProductCard'
 import SizeGuide from '../components/products/SizeGuide'
 import Button from '../components/ui/Button'
@@ -452,7 +453,8 @@ export default function Product() {
         </div>
       </section>
 
-      <ProductReviews productId={product.id} slug={product.slug} name={product.name} />
+      {/* Reviews need customer accounts: hidden in demo mode. */}
+      {!config.demo && <ProductReviews productId={product.id} slug={product.slug} name={product.name} />}
 
       {related.length > 0 && (
         <section className="border-t border-white/5 py-20">
